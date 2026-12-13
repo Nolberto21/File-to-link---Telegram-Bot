@@ -15,8 +15,10 @@ jobs:
     timeout-minutes: 360
 
     steps:
-      - name: Clonar repositorio
-        uses: actions/checkout@v4
+      # ✅ CORRECCIÓN: Clonación manual para evitar el error de SHA-1 vs SHA-256
+      - name: Clonar repositorio manualmente
+        run: |
+          git clone --depth 1 --branch ${{ github.ref_name }} https://github.com/${{ github.repository }}.git .
 
       - name: Configurar Python
         uses: actions/setup-python@v5
